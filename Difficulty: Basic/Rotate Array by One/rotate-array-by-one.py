@@ -1,7 +1,7 @@
 class Solution:
     def rotate(self, arr):
         n=len(arr)
-        if n==0:
+        if n<0:
             return False
         last=arr[-1]
         for i in range(n-1,-1,-1):
@@ -9,7 +9,6 @@ class Solution:
         arr[0]=last
         return arr
             
-        
                 
             
     
