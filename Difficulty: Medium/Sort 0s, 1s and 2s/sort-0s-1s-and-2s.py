@@ -15,7 +15,6 @@ class Solution:
                 arr[high],arr[mid]=arr[mid],arr[high]
                 high-=1
         return arr
-        
 
         # code here
         
