@@ -1,12 +1,17 @@
 class Solution:
     def removeDuplicate(self, arr):
-        seen=set()
-        result=[]
+        freq={}
         for i in arr:
-            if i not in seen:
-                result.append(i)
-                seen.add(i)
-        return result
+            if i in freq:
+                freq[i]+=1
+            else:
+                freq[i]=1
+        res=[]
+        for i in arr:
+            if i in freq:
+                res.append(i)
+                freq.pop(i)
+        return res
         # code here
     
 
