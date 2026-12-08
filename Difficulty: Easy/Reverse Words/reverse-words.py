@@ -1,30 +1,40 @@
 class Solution:
     def reverseWords(self, s):
-        result = ""
-        i = len(s) - 1
-
-        while i >= 0:
-            # skip dots
-            while i >= 0 and s[i] == ".":
-                i -= 1
-
-            if i < 0:
-                break
-
-            end = i
-
-            # find word
-            while i >= 0 and s[i] != ".":
-                i -= 1
-
-            word = s[i+1:end+1]
-
-            if result != "":
-                result += "."
-
-            result += word
-
-        return result
-            
-        # code here
         
+    
+        s = list(s)
+
+        # Reverse entire string
+        left = 0
+        right = len(s) - 1
+
+        while left < right:
+            s[left], s[right] = s[right], s[left]
+            left += 1
+            right -= 1
+
+        result = ""
+
+        for i in s:
+            result += i
+
+        # Split using dots
+        result = result.split('.')
+
+        ans = ""
+
+        for i in result:
+            if i != "":
+                rev = ""
+
+                # Reverse individual word
+                for j in range(len(i)):
+                    rev = i[j] + rev
+
+                if ans != "":
+                    ans += "."
+
+                ans += rev
+
+        return ans
+
