@@ -1,16 +1,15 @@
 class Solution:
+
+	
 	def search(self,pat, txt):
 	    # code here
+	    k=len(pat)
 	    d1={}
 	    for i in pat:
-	        if i in d1:
-	            d1[i]+=1
-	        else:
-	            d1[i]=1
+	        d1[i]=d1.get(i,0)+1
 	    d2={}
 	    j=0
 	    c=0
-	    k=len(pat)
 	    for i in range(len(txt)):
 	        d2[txt[i]]=d2.get(txt[i],0)+1
 	        if i>=k:
