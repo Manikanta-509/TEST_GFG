@@ -1,13 +1,12 @@
 class Solution:
     def maxSubarraySum(self, arr, k):
-        # code here 
         total=0
+        d={}
         max1=0
         j=0
-        d={}
         for i in range(len(arr)):
             d[arr[i]]=d.get(arr[i],0)+1
-            total+=arr[i] 
+            total+=arr[i]
             if i>=k:
                 ch=arr[j]
                 total-=ch
@@ -18,3 +17,7 @@ class Solution:
             if i>=k-1:
                 max1=max(total,max1)
         return max1
+                
+                
+        # code here 
+        
