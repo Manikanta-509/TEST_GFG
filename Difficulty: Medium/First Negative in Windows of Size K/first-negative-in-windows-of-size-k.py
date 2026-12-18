@@ -1,8 +1,10 @@
 class Solution:
     def firstNegInt(self, arr: list[int], k: int) -> list[int]:
+        
+         # code here
         d={}
-        j=0
         result=[]
+        j=0
         for i in range(len(arr)):
             if arr[i]<0:
                 d[i]=arr[i]
@@ -16,3 +18,4 @@ class Solution:
                 else:
                     result.append(0)
         return result
+            
